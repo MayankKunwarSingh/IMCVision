@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Glow Circle -->
+    <path
+        android:fillColor="#38BDF8"
+        android:fillAlpha="0.1"
+        android:pathData="M54,24c-16.5,0 -30,13.5 -30,30s13.5,30 30,30s30,-13.5 30,-30S70.5,24 54,24z"/>
+
+    <!-- The "V" for Vision / Upward Trend -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,44l16,18l16,-18l4,4l-20,22l-20,-22z"/>
+
+    <!-- The "Lens" for Analysis (Magnifying Circle) -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4"
+        android:pathData="M54,34c-11,0 -20,9 -20,20s9,20 20,20s20,-9 20,-20S65,34 54,34z"/>
+
+    <!-- The Inner Dot (AI Core) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M54,50c-2.2,0 -4,1.8 -4,4s1.8,4 4,4s4,-1.8 4,-4S56.2,50 54,50z"/>
+</vector>

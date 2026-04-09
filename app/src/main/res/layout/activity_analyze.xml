@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/btnAnalyze"
+    style="@style/Widget.Material3.Button.ElevatedButton"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:layout_margin="16dp"
+    android:text="Analyze Resume"
+    android:textAllCaps="false"
+    android:textSize="18sp"
+    android:letterSpacing="0.02"
+    app:cornerRadius="16dp"
+    app:icon="@drawable/ic_analyze"
+    app:iconPadding="8dp" />

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "403232015967",
+    "project_id": "smartresumeanalyzer-20ba0",
+    "storage_bucket": "smartresumeanalyzer-20ba0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403232015967:android:e7e283b22dfec615b6bdea",
+        "android_client_info": {
+          "package_name": "com.DevIndraMaya.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALjUul74EmfZLWrIHeJGgYzritjUZI3rA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403232015967:android:16350fbe25823f81b6bdea",
+        "android_client_info": {
+          "package_name": "com.imcvision.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALjUul74EmfZLWrIHeJGgYzritjUZI3rA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

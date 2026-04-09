@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btnInterviewPrep" type="id" />
+    <item name="btnDressCode" type="id" />
+    <item name="btnChatbot" type="id" />
+    <item name="tvQuestions" type="id" />
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Use Material3 for a modern look -->
+    <style name="Theme.SmartResumeAnalyzer" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Main Brand Colors -->
+        <item name="colorPrimary">#1E1B4B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorContainer">#F1F5F9</item>
+
+        <!-- Status Bar Styling -->
+        <item name="android:statusBarColor">#1E1B4B</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Global Corner Radius -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.MediumComponent</item>
+    </style>
+
+    <style name="ShapeAppearance.App.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">20dp</item>
+    </style>
+</resources>
