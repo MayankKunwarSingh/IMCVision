@@ -21,7 +21,7 @@
             app:navigationIcon="@android:drawable/ic_menu_revert" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -29,11 +29,14 @@
         <!-- Chat Area -->
         <androidx.core.widget.NestedScrollView
             android:id="@+id/scrollChat"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@+id/inputArea"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:padding="16dp"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/inputArea"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -55,27 +58,31 @@
         </androidx.core.widget.NestedScrollView>
 
         <!-- Input Area -->
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/inputArea"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:orientation="horizontal"
             android:padding="12dp"
-            android:gravity="center_vertical"
-            android:background="?attr/colorSurface">
+            android:background="?attr/colorSurface"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilMessage"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:hint="Type your question..."
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                 app:endIconMode="custom"
                 app:endIconDrawable="@android:drawable/ic_btn_speak_now"
                 app:endIconContentDescription="Voice Search"
-                app:cornerRadius="24dp">
+                app:cornerRadius="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnSend"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginEnd="8dp">
                 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etMessage"
@@ -89,12 +96,14 @@
                 android:id="@+id/btnSend"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:src="@android:drawable/ic_menu_send"
                 app:fabSize="mini"
                 app:elevation="2dp"
                 app:backgroundTint="?attr/colorPrimary"
-                app:tint="@android:color/white" />
-        </LinearLayout>
-    </RelativeLayout>
+                app:tint="@android:color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

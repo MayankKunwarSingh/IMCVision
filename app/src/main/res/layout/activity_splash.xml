@@ -48,7 +48,10 @@
             android:fontFamily="sans-serif-black"
             android:letterSpacing="-0.02"
             android:alpha="0"
-            android:translationY="20dp"/>
+            android:translationY="20dp"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="24sp"
+            app:autoSizeMaxTextSize="36sp"/>
 
         <TextView
             android:id="@+id/tvTagline"

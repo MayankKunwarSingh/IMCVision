@@ -9,6 +9,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -25,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
+import io.noties.markwon.Markwon;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -36,15 +38,21 @@ public class InterviewPrepActivity extends AppCompatActivity {
     private Button btnGenerate;
     private TextView tvResult;
     private TextInputLayout tilPrompt;
+    private Markwon markwon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_interview_prep);
+
+        // Initialize Markwon for industrial-grade formatting
+        markwon = Markwon.create(this);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("AI Interview Coach");
             toolbar.setNavigationOnClickListener(v -> onBackPressed());
         }
 
@@ -71,7 +79,7 @@ public class InterviewPrepActivity extends AppCompatActivity {
         try {
             startActivityForResult(intent, SPEECH_REQUEST_CODE);
         } catch (Exception e) {
-            Toast.makeText(this, "Speech recognition not supported on this device", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Speech recognition not supported", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -88,59 +96,49 @@ public class InterviewPrepActivity extends AppCompatActivity {
 
     private void generateInterviewDirectly() {
         String prompt = etPrompt.getText().toString().trim();
-
         if (prompt.isEmpty()) {
-            Toast.makeText(this, "Enter interview prompt", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Enter a job role first", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        tvResult.setText("AI is generating your interview guide...");
+        markwon.setMarkdown(tvResult, "⏳ **AI Coach is preparing your personalized interview guide...**");
 
         ApiService api = ApiClient.getClient().create(ApiService.class);
         
-        // Following your Python reference: System prompt + User prompt
-        String systemMessage = "You are an expert technical interview coach. Provide a structured guide including:\n" +
-                "1. Technical Questions\n" +
-                "2. Sample Answers\n" +
-                "3. Preparation Tips\n" +
-                "4. Common Mistakes\n" +
-                "Be concise and professional.";
+        String systemMessage = "You are an elite Industrial Technical Interview Coach. \n" +
+                "Your goal is to provide a visually stunning and professional guide.\n\n" +
+                "GUIDELINES:\n" +
+                "- Use ### for clear headings.\n" +
+                "- Use **bolding** for important terms.\n" +
+                "- Use emojis to categorize sections (🎯 Technical, 💡 Tips, ✅ Answers, ❌ Mistakes).\n" +
+                "- Use horizontal lines (---) to separate sections.\n" +
+                "- Use structured bullet points (•).\n" +
+                "- Ensure the tone is 100% professional and industry-level.";
 
         GroqRequest request = new GroqRequest(
-                "llama-3.3-70b-versatile", // Using the model from your Python file
+                "llama-3.3-70b-versatile",
                 Arrays.asList(
                     new GroqRequest.Message("system", systemMessage),
-                    new GroqRequest.Message("user", prompt)
+                    new GroqRequest.Message("user", "Prepare an interview guide for: " + prompt)
                 ),
-                0.7, // Temperature from Python
-                1000 // Max tokens from Python
+                0.7,
+                1500
         );
 
-        // Note: Using GROQ_CHATBOT_KEY as per your Python file's API_KEY if needed, 
-        // but Config.GROQ_INTERVIEW_KEY should work if it's correct.
-        String authHeader = "Bearer " + Config.GROQ_INTERVIEW_KEY;
-
-        api.getGroqCompletion(authHeader, request).enqueue(new Callback<GroqResponse>() {
+        api.getGroqCompletion("Bearer " + Config.GROQ_INTERVIEW_KEY, request).enqueue(new Callback<GroqResponse>() {
             @Override
             public void onResponse(Call<GroqResponse> call, Response<GroqResponse> response) {
-                if (response.isSuccessful() && response.body() != null && response.body().getChoices() != null && !response.body().getChoices().isEmpty()) {
+                if (response.isSuccessful() && response.body() != null) {
                     String reply = response.body().getChoices().get(0).getMessage().getContent();
-                    tvResult.setText(reply);
+                    runOnUiThread(() -> markwon.setMarkdown(tvResult, reply));
                 } else {
-                    try {
-                        String errorBody = response.errorBody() != null ? response.errorBody().string() : "Unknown Error";
-                        Log.e("InterviewPrep", "API Error: " + errorBody);
-                        tvResult.setText("AI Error: " + response.code() + "\nDetails: " + errorBody);
-                    } catch (Exception e) {
-                        tvResult.setText("AI Error: " + response.code());
-                    }
+                    runOnUiThread(() -> markwon.setMarkdown(tvResult, "❌ **Error:** Failed to generate guide. Please try again."));
                 }
             }
 
             @Override
             public void onFailure(Call<GroqResponse> call, Throwable t) {
-                tvResult.setText("Connection failed: " + t.getMessage());
-                Log.e("InterviewPrep", "Failure: ", t);
+                runOnUiThread(() -> markwon.setMarkdown(tvResult, "⚠️ **Connection failed:** " + t.getMessage()));
             }
         });
     }

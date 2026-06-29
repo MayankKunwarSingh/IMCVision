@@ -2,6 +2,7 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8FAFC">
@@ -18,18 +19,26 @@
             android:layout_height="wrap_content"
             app:layout_scrollFlags="scroll|exitUntilCollapsed">
 
-            <RelativeLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="wrap_content"
+                android:minHeight="200dp"
                 android:background="@drawable/bg_header_curved"
                 app:layout_collapseMode="parallax">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/titleContainer"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="32dp"
-                    android:orientation="vertical">
+                    android:layout_marginEnd="16dp"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/profileCard">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -41,25 +50,32 @@
 
                     <TextView
                         android:id="@+id/tvDashboardTitle"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-black"
                         android:text="Candidate\nDashboard"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:lineHeight="36sp"
-                        android:letterSpacing="-0.02"/>
+                        android:letterSpacing="-0.02"
+                        android:maxLines="2"
+                        android:ellipsize="end"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="18sp"
+                        app:autoSizeMaxTextSize="28sp"/>
                 </LinearLayout>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/profileCard"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
                     android:layout_marginEnd="32dp"
                     app:cardCornerRadius="30dp"
                     app:cardElevation="8dp"
-                    app:strokeWidth="0dp">
+                    app:strokeWidth="0dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -67,7 +83,7 @@
                         android:src="@drawable/ic_analyze"
                         app:tint="#1E1B4B" />
                 </com.google.android.material.card.MaterialCardView>
-            </RelativeLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -98,7 +114,7 @@
                     android:background="@drawable/main_gradient_bg"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="32dp">
+                    android:padding="24dp">
 
                     <TextView
                         android:id="@+id/tvScore"
@@ -107,7 +123,10 @@
                         android:fontFamily="sans-serif-black"
                         android:text="Resume Score: 0%"
                         android:textColor="#FFFFFF"
-                        android:textSize="24sp" />
+                        android:textSize="24sp"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="18sp"
+                        app:autoSizeMaxTextSize="24sp"/>
 
                     <ProgressBar
                         android:id="@+id/progressScore"
@@ -121,20 +140,20 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:gravity="start"
                         android:layout_marginTop="24dp"
                         android:background="#1AFFFFFF"
                         android:padding="12dp">
                         
                         <TextView
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:text="Courses to suggest:"
                             android:textColor="#FFFFFF"
                             android:textStyle="bold"
-                            android:textSize="14sp"/>
+                            android:textSize="14sp"
+                            android:layout_marginBottom="8dp"/>
 
                         <com.google.android.material.chip.ChipGroup
                             android:id="@+id/chipGroupCourseCount"
@@ -174,7 +193,8 @@
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnUpload"
                             android:layout_width="0dp"
-                            android:layout_height="60dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="60dp"
                             android:layout_marginEnd="10dp"
                             android:layout_weight="1"
                             android:text="Upload"
@@ -184,12 +204,18 @@
                             app:backgroundTint="#FFFFFF"
                             app:cornerRadius="18dp"
                             app:icon="@android:drawable/ic_menu_upload"
-                            app:iconTint="#1E1B4B" />
+                            app:iconTint="#1E1B4B"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="10sp"
+                            app:autoSizeMaxTextSize="16sp"/>
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAnalyze"
                             android:layout_width="0dp"
-                            android:layout_height="60dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="60dp"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="Analyze"
@@ -198,7 +224,12 @@
                             app:backgroundTint="#38BDF8"
                             app:cornerRadius="18dp"
                             app:icon="@drawable/ic_analyze"
-                            app:iconTint="#FFFFFF" />
+                            app:iconTint="#FFFFFF"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="10sp"
+                            app:autoSizeMaxTextSize="16sp"/>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -318,15 +349,20 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardInterviewPrep"
                     android:layout_width="0dp"
-                    android:layout_height="170dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="170dp"
                     android:layout_marginEnd="10dp"
                     android:layout_weight="1"
                     app:cardCornerRadius="28dp"
                     app:cardElevation="4dp"
-                    app:strokeWidth="0dp">
+                    app:strokeWidth="0dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="170dp"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:background="@drawable/bg_gradient_purple_soft"
@@ -347,23 +383,31 @@
                             android:text="Interview\nPrep"
                             android:textAlignment="center"
                             android:textColor="#1E293B"
-                            android:textSize="15sp" />
+                            android:textSize="15sp"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="12sp"
+                            app:autoSizeMaxTextSize="15sp"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardChatbot"
                     android:layout_width="0dp"
-                    android:layout_height="170dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="170dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     app:cardCornerRadius="28dp"
                     app:cardElevation="4dp"
                     app:strokeWidth="1dp"
-                    app:strokeColor="#F1F5F9">
+                    app:strokeColor="#F1F5F9"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="170dp"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="20dp">
@@ -383,7 +427,10 @@
                             android:text="AI Career\nAssistant"
                             android:textAlignment="center"
                             android:textColor="#1E293B"
-                            android:textSize="15sp" />
+                            android:textSize="15sp"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="12sp"
+                            app:autoSizeMaxTextSize="15sp"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
@@ -414,19 +461,24 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnViewJobs"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:text="AI Recommended Jobs"
                         android:textAllCaps="false"
                         android:textStyle="bold"
                         app:cornerRadius="20dp"
                         app:backgroundTint="#1E1B4B"
                         app:icon="@drawable/ic_star"
-                        app:iconTint="#38BDF8"/>
+                        app:iconTint="#38BDF8"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="12sp"
+                        app:autoSizeMaxTextSize="18sp"/>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnGlobalSearch"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:layout_marginTop="12dp"
                         android:text="LinkedIn Job Search"
                         android:textAllCaps="false"
@@ -435,7 +487,10 @@
                         app:cornerRadius="20dp"
                         app:icon="@android:drawable/ic_menu_search"
                         app:iconTint="#1E1B4B"
-                        app:backgroundTint="#FFFFFF"/>
+                        app:backgroundTint="#FFFFFF"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="12sp"
+                        app:autoSizeMaxTextSize="18sp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -452,13 +507,17 @@
                     android:id="@+id/btnDressCode"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
-                    android:layout_height="76dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
                     android:text="AI Dress Code Advice"
                     android:textAllCaps="false"
                     android:textColor="#1E1B4B"
                     android:textStyle="bold"
                     app:icon="@android:drawable/ic_menu_gallery"
-                    app:iconTint="#1E1B4B" />
+                    app:iconTint="#1E1B4B"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="18sp"/>
             </com.google.android.material.card.MaterialCardView>
 
             <View
@@ -471,7 +530,8 @@
     <!-- Bottom Nav Pill -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="wrap_content"
+        android:minHeight="76dp"
         android:layout_gravity="bottom"
         android:layout_marginHorizontal="40dp"
         android:layout_marginBottom="28dp"
@@ -482,9 +542,11 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="76dp"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingVertical="8dp">
 
             <LinearLayout
                 android:id="@+id/navHome"

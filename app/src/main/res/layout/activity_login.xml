@@ -61,7 +61,10 @@
                         android:textSize="28sp"
                         android:textStyle="bold"
                         android:textColor="#1E1B4B"
-                        android:fontFamily="sans-serif-black"/>
+                        android:fontFamily="sans-serif-black"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="20sp"
+                        app:autoSizeMaxTextSize="28sp"/>
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -69,7 +72,10 @@
                         android:text="Sign in to your account"
                         android:textSize="15sp"
                         android:textColor="#64748B"
-                        android:layout_marginBottom="32dp" />
+                        android:layout_marginBottom="32dp"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="12sp"
+                        app:autoSizeMaxTextSize="15sp"/>
 
                     <!-- EMAIL -->
                     <com.google.android.material.textfield.TextInputLayout
@@ -136,14 +142,18 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnLogin"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:text="Sign In"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:textAllCaps="false"
                         app:cornerRadius="16dp"
                         app:backgroundTint="#1E1B4B"
-                        android:textColor="#FFFFFF"/>
+                        android:textColor="#FFFFFF"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="14sp"
+                        app:autoSizeMaxTextSize="18sp"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/tvRegister"
